@@ -42,7 +42,8 @@ Job *earliest_deadline_first(Job **jobs, int n_jobs) {
 }
 
 bool check_for_missed_jobs(Job **jobs, int n_jobs, int time) {
-    for (int i = 0; i < n_jobs; i++) {
+    int seen_jobs = 0;
+    for (int i = 0; seen_jobs < n_jobs; i++) {
         if (jobs[i] == NULL)  {
             continue;
         }
@@ -51,6 +52,7 @@ bool check_for_missed_jobs(Job **jobs, int n_jobs, int time) {
             print_job(jobs[i]);
             return true;
         }
+        seen_jobs++;
     }
     return false;
 }
@@ -89,12 +91,19 @@ void schedule_tasks(enum Scheduling sch, TaskSet *taskset) {
         fprintf(stderr, "Error allocating memory for jobs.");
         exit(1);
     }
-    for (int ts = 1; ts < t_max+1; ts++) {
+    for (int ts = 0; ts < t_max; ts++) {
         printf("\n*********** ITERATION : %d **************\n", ts);
         if(check_for_missed_jobs(current_jobs, n_jobs, ts)) {
             printf("One job missed its deadline. Task set not schedulable.");
             exit(0);
         }
+        for (int task_idx = 0; task_idx < taskset->n_tasks; task_idx++) {
+            Job *potential_job = release_job(taskset->tasks[task_idx], ts);
+            if (potential_job != NULL) {
+                current_jobs[n_jobs++] = potential_job;
+            }
+        }
+        print_current_jobs(current_jobs, n_jobs, ts);
         if (executing_job != NULL) {
             printf("Executing Job : ");
             print_job(executing_job);
@@ -107,13 +116,7 @@ void schedule_tasks(enum Scheduling sch, TaskSet *taskset) {
                 n_jobs--;
             }
         }
-        for (int task_idx = 0; task_idx < taskset->n_tasks; task_idx++) {
-            Job *potential_job = release_job(taskset->tasks[task_idx], ts);
-            if (potential_job != NULL) {
-                current_jobs[n_jobs++] = potential_job;
-            }
-        }
-        print_current_jobs(current_jobs, n_jobs, ts);
+        
         switch (sch) {
             case RM:
                 //printf("Rate Monotonic Scheduling\n");

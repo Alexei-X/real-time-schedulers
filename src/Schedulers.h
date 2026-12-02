@@ -4,7 +4,7 @@
 #include "Task.h"
 #include <stdlib.h>
 
-#define MAX_N_JOBS 100
+#define MAX_N_JOBS 1000
 
 enum Scheduling {
     RM,
