@@ -18,9 +18,19 @@ typedef struct TaskSet {
     Task **tasks;
 } TaskSet;
 
+enum TypeSet {
+    AS_ARB,
+    AS_CON,
+    AS_IMP,
+    SY_ARB,
+    SY_CON,
+    SY_IMP
+};
+
 TaskSet *create_taskset(char *task_file);
 Task *create_task(int id, int offset, int wcet, int deadline, int period);
 Job *release_job(Task *task, int arrival_time);
 void print_task(Task *task);
+int determine_type_taskset(TaskSet *taskset);
 
 #endif // TASK_H

@@ -89,7 +89,7 @@ void schedule_tasks(enum Scheduling sch, TaskSet *taskset) {
         fprintf(stderr, "Error allocating memory for jobs.");
         exit(1);
     }
-    for (int ts = 0; ts < t_max; ts++) {
+    for (int ts = 1; ts < t_max+1; ts++) {
         printf("\n*********** ITERATION : %d **************\n", ts);
         if(check_for_missed_jobs(current_jobs, n_jobs, ts)) {
             printf("One job missed its deadline. Task set not schedulable.");

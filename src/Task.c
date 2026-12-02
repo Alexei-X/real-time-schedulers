@@ -93,3 +93,37 @@ void print_task(Task *task) {
     printf("  Deadline : %d | ", task->deadline);
     printf("  Period : %d\n", task->period);
 }
+
+int determine_type_taskset(TaskSet *taskset) {
+    int n = taskset->n_tasks;
+    bool asynchronous = false;
+    bool synchronous = true;
+    bool arbitrary = false;
+    bool constrained = false;
+    bool implicit = true;
+    for (int i = 0; i < n; i++) {
+        if (taskset->tasks[i]->offset != 0) {
+            asynchronous = true;
+            synchronous = false;
+        }
+        if (taskset->tasks[i]->deadline < taskset->tasks[i]->period) {
+            constrained = true;
+            implicit = false;
+        }
+        if (taskset->tasks[i]->deadline > taskset->tasks[i]->period) {
+            arbitrary = true;
+            constrained = false;
+            implicit = false;
+            break;
+        }
+    }
+    if (asynchronous) {
+        if (implicit) return AS_IMP;
+        if (constrained) return AS_CON;
+        if (arbitrary) return AS_ARB;
+    } else if (synchronous) {
+        if (implicit) return SY_IMP;
+        if (constrained) return SY_CON;
+        if (arbitrary) return SY_ARB;
+    }
+}

@@ -11,7 +11,9 @@ int main(int argc, char** argv) {
     int n_cores = 1;
     
     TaskSet* taskset = parse_arguments(argc, argv, &scheduling, &heuristic, &sorting, &n_cores);
-
+    int typeset = determine_type_taskset(taskset);
+    printf("Type of taskset : %d\n", typeset);
+    return 0;
     for (int i = 0; i < taskset->n_tasks; i++) {
         print_task(taskset->tasks[i]);
     }
