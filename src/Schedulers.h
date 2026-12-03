@@ -3,6 +3,7 @@
 
 #include "Task.h"
 #include <stdlib.h>
+#include <math.h>
 
 #define MAX_N_JOBS 1000
 
@@ -28,6 +29,7 @@ Job *rate_monotonic(Job **jobs, int n_jobs, int *job_index);
 Job *deadline_monotonic(Job **jobs, int n_jobs);
 Job *earliest_deadline_first(Job **jobs, int n_jobs);
 bool check_for_missed_jobs(Job **jobs, int n_jobs, int time);
+int compute_lambda_n(TaskSet *taskset);
 
 void schedule_tasks(enum Scheduling sch, TaskSet *taskset);
 

@@ -2,6 +2,8 @@
 #define JOB_H
 
 #include <stdbool.h>
+#include <stdlib.h>
+#include <math.h>
 
 typedef struct Job {
     int release_time;
@@ -14,5 +16,6 @@ typedef struct Job {
 bool is_deadline_missed(Job *job, int time);
 bool schedule(Job *job, int time);
 void print_job(Job *job);
+void delete_and_shift(Job **jobs, int job_to_del, int n_jobs);
 
 #endif // JOB_H

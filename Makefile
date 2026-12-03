@@ -1,7 +1,7 @@
 CC := gcc
 
 CFLAGS := -Wall -Wextra
-LDFLAGS := 
+LDFLAGS := -lm
 
 SRC_DIR := src
 BUILD_DIR := build

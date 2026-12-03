@@ -69,15 +69,46 @@ void print_current_jobs(Job **jobs, int n_jobs, int time) {
     printf("-------------------------------\n");
 }
 
-int compute_t_max(TaskSet *taskset) {
-    int current_max = taskset->tasks[0]->deadline;
-    for (int i = 1; i < taskset->n_tasks; i++) {
-        if (taskset->tasks[i]->deadline > current_max) {
-            current_max = taskset->tasks[i]->deadline;
-        }
+int compute_lambda_n(TaskSet *taskset) {
+    int lambda = 0;
+    for (int i = 0; i < taskset->n_tasks; i++) {
+        lambda += taskset->tasks[i]->wcet;
     }
-    printf("Time of simulation : %d\n", current_max);
-    return current_max;
+    printf("Initial lambda : %d\n", lambda);
+    while (true) {
+        int prev_lambda = lambda;
+        lambda = 0;
+        for (int i = 0; i < taskset->n_tasks; i++) {
+            float ratio = (float)prev_lambda / (float)taskset->tasks[i]->period;
+            lambda += ceil(ratio)*taskset->tasks[i]->wcet;
+        }
+        if (lambda == prev_lambda) break;
+    }
+    return lambda;
+}
+
+int compute_t_max(TaskSet *taskset) {
+    int taskset_type = determine_type_taskset(taskset);
+    int feas_int = 0;
+    switch (taskset_type) {
+        case SY_CON:
+            int current_max = taskset->tasks[0]->deadline;
+            for (int i = 1; i < taskset->n_tasks; i++) {
+                if (taskset->tasks[i]->deadline > current_max) {
+                    current_max = taskset->tasks[i]->deadline;
+                }
+            }
+            feas_int = current_max;
+            break;
+        case SY_IMP:
+            // TODO
+            break;
+        case SY_ARB:
+            feas_int = compute_lambda_n(taskset);
+            break;
+    }
+    printf("Time of simulation : %d\n", feas_int);
+    return feas_int;
 }
 
 void schedule_tasks(enum Scheduling sch, TaskSet *taskset) {
@@ -109,11 +140,9 @@ void schedule_tasks(enum Scheduling sch, TaskSet *taskset) {
             print_job(executing_job);
             if(schedule(executing_job, 1)) {
                 printf("Current job finished at ts : %d\n", ts);
-                Job *job_to_free = current_jobs[exec_job_idx];
-                free(job_to_free);
-                current_jobs[exec_job_idx] = NULL;
-                executing_job = NULL;
+                delete_and_shift(current_jobs, exec_job_idx, n_jobs);
                 n_jobs--;
+                executing_job = NULL;
             }
         }
         

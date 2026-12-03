@@ -19,3 +19,12 @@ void print_job(Job *job) {
     printf(" period : %d\n", job->period);
 }
 
+void delete_and_shift(Job **jobs, int job_to_del, int n_jobs) {
+    Job *job_to_free = jobs[job_to_del];
+    free(job_to_free);
+    jobs[job_to_del] = NULL;
+    for (int i = job_to_del+1; i < n_jobs; i++) {
+        jobs[i-1] = jobs[i];
+        jobs[i] = NULL;
+    }
+}
