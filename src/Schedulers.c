@@ -87,24 +87,31 @@ int compute_lambda_n(TaskSet *taskset) {
     return lambda;
 }
 
+int compute_D_max(TaskSet *taskset) {
+    int current_max = taskset->tasks[0]->deadline;
+    for (int i = 1; i < taskset->n_tasks; i++) {
+        if (taskset->tasks[i]->deadline > current_max) {
+            current_max = taskset->tasks[i]->deadline;
+        }
+    }
+    return current_max;
+}
+
 int compute_t_max(TaskSet *taskset) {
     int taskset_type = determine_type_taskset(taskset);
     int feas_int = 0;
     switch (taskset_type) {
         case SY_CON:
-            int current_max = taskset->tasks[0]->deadline;
-            for (int i = 1; i < taskset->n_tasks; i++) {
-                if (taskset->tasks[i]->deadline > current_max) {
-                    current_max = taskset->tasks[i]->deadline;
-                }
-            }
-            feas_int = current_max;
+            feas_int = compute_D_max(taskset);
             break;
         case SY_IMP:
-            // TODO
+            feas_int = compute_D_max(taskset);
             break;
         case SY_ARB:
             feas_int = compute_lambda_n(taskset);
+            break;
+        case AS_CON:
+            // TODO
             break;
     }
     printf("Time of simulation : %d\n", feas_int);
