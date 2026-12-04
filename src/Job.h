@@ -16,6 +16,7 @@ typedef struct Job {
 bool is_deadline_missed(Job *job, int time);
 bool schedule(Job *job, int time);
 void print_job(Job *job);
+void print_current_jobs(Job **jobs, int n_jobs, int time);
 void delete_and_shift(Job **jobs, int job_to_del, int n_jobs);
 
 #endif // JOB_H

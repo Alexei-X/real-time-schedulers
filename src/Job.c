@@ -19,6 +19,18 @@ void print_job(Job *job) {
     printf(" period : %d\n", job->period);
 }
 
+void print_current_jobs(Job **jobs, int n_jobs, int time) {
+    printf("-------------------------------\n");
+    printf("Currently %d jobs at time %d : \n", n_jobs, time);
+    int seen_jobs = 0;
+    for (int i = 0; seen_jobs < n_jobs; i++) {
+        if (jobs[i] == NULL) continue;
+        print_job(jobs[i]);
+        seen_jobs++;
+    }
+    printf("-------------------------------\n");
+}
+
 void delete_and_shift(Job **jobs, int job_to_del, int n_jobs) {
     Job *job_to_free = jobs[job_to_del];
     free(job_to_free);

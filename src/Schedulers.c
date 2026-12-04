@@ -59,18 +59,6 @@ bool check_for_missed_jobs(Job **jobs, int n_jobs, int time) {
     return false;
 }
 
-void print_current_jobs(Job **jobs, int n_jobs, int time) {
-    printf("-------------------------------\n");
-    printf("Currently %d jobs at time %d : \n", n_jobs, time);
-    int seen_jobs = 0;
-    for (int i = 0; seen_jobs < n_jobs; i++) {
-        if (jobs[i] == NULL) continue;
-        print_job(jobs[i]);
-        seen_jobs++;
-    }
-    printf("-------------------------------\n");
-}
-
 int compute_lambda_n(TaskSet *taskset) {
     int lambda = 0;
     for (int i = 0; i < taskset->n_tasks; i++) {
@@ -131,8 +119,6 @@ int compute_t_max(TaskSet *taskset) {
     printf("Time of simulation : %d\n", feas_int);
     return feas_int;
 }
-
-
 
 int schedule_tasks(enum Scheduling sch, TaskSet *taskset) {
     int t_max = compute_t_max(taskset);
