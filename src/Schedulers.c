@@ -21,8 +21,25 @@ Job *rate_monotonic(Job **jobs, int n_jobs, int *job_index) {
     return current_min;
 }
 
-Job *deadline_monotonic(Job **jobs, int n_jobs) {
-    return NULL;
+Job *deadline_monotonic(Job **jobs, int n_jobs, int *job_index) {
+    int k = 0;
+    while ((jobs[k] == NULL) && (k < n_jobs)) {
+        k++;
+    }
+    Job *current_min = jobs[k];
+    int min_val = current_min->abs_deadline - current_min->release_time;
+    int min_index = k;
+    for (int i = k+1; i < n_jobs; i++) {
+        if (jobs[i] == NULL) continue;
+        int rel_deadline = jobs[i]->abs_deadline - jobs[i]->release_time;
+        if (rel_deadline < min_val) {
+            current_min = jobs[i];
+            min_val = rel_deadline;
+            min_index = i;
+        }
+    }
+    *job_index = min_index;
+    return current_min;
 }
 
 Job *earliest_deadline_first(Job **jobs, int n_jobs, int *job_index) {
@@ -129,14 +146,11 @@ int schedule_tasks(enum Scheduling sch, TaskSet *taskset) {
     int exec_job_idx;
     if (current_jobs == NULL) {
         fprintf(stderr, "Error allocating memory for jobs.");
-        exit(1);
+        exit(5);
     }
     for (int ts = 0; ts < t_max; ts++) {
         printf("\n*********** ITERATION : %d **************\n", ts);
-        if(check_for_missed_jobs(current_jobs, n_jobs, ts)) {
-            print_failure(sch);
-            return 4;
-        }
+        if(check_for_missed_jobs(current_jobs, n_jobs, ts)) return 4;
         for (int task_idx = 0; task_idx < taskset->n_tasks; task_idx++) {
             Job *potential_job = release_job(taskset->tasks[task_idx], ts);
             if (potential_job != NULL) {
@@ -160,7 +174,7 @@ int schedule_tasks(enum Scheduling sch, TaskSet *taskset) {
                 executing_job = rate_monotonic(current_jobs, n_jobs, &exec_job_idx);
                 break;
             case DM:
-                executing_job = deadline_monotonic(current_jobs, n_jobs);
+                executing_job = deadline_monotonic(current_jobs, n_jobs, &exec_job_idx);
                 break;
             case EDF:
                 executing_job = earliest_deadline_first(current_jobs, n_jobs, &exec_job_idx);

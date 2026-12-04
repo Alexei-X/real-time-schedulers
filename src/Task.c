@@ -8,12 +8,12 @@ TaskSet *create_taskset(char *task_file) {
     FILE *tf = fopen(task_file, "r");
     if (tf == NULL) {
         fprintf(stderr, "Error opening task file.");
-        exit(1);
+        exit(5);
     }
     TaskSet *taskset = (TaskSet*) malloc(sizeof(TaskSet));
     if (taskset == NULL) {
         fprintf(stderr, "Error allocating memory for task set.");
-        exit(1);
+        exit(5);
     }
     taskset->n_tasks = 0;
     taskset->tasks = (Task**) calloc(MAX_TASKS, sizeof(Task));
@@ -57,7 +57,7 @@ Task *create_task(int id, int offset, int wcet, int deadline, int period) {
     Task *task = (Task*) malloc(sizeof(Task));
     if (task == NULL) {
         fprintf(stderr, "Error allocating memory for new task");
-        return NULL;
+        exit(5);
     }
     task->id = id;
     task->offset = offset;
@@ -73,7 +73,7 @@ Job *release_job(Task *task, int arrival_time) {
         Job *new_job_p = malloc(sizeof(Job));
         if (new_job_p == NULL) {
             fprintf(stderr, "Error allocating memory for new job");
-            return NULL;
+            exit(5);
         }
         new_job_p->duration = task->wcet;
         new_job_p->release_time = arrival_time;
