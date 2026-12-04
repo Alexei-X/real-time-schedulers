@@ -27,10 +27,11 @@ enum Sorting {
 
 Job *rate_monotonic(Job **jobs, int n_jobs, int *job_index);
 Job *deadline_monotonic(Job **jobs, int n_jobs);
-Job *earliest_deadline_first(Job **jobs, int n_jobs);
+Job *earliest_deadline_first(Job **jobs, int n_jobs, int *job_index);
 bool check_for_missed_jobs(Job **jobs, int n_jobs, int time);
 int compute_lambda_n(TaskSet *taskset);
+int compute_feas_as_con(TaskSet *taskset);
 
-void schedule_tasks(enum Scheduling sch, TaskSet *taskset);
+int schedule_tasks(enum Scheduling sch, TaskSet *taskset);
 
 #endif // SCHEDULERS_H

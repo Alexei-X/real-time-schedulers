@@ -1,4 +1,5 @@
 #include "Schedulers.h"
+#include "utils.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -18,7 +19,8 @@ int main(int argc, char** argv) {
         print_task(taskset->tasks[i]);
     }
 
-    schedule_tasks(scheduling, taskset);
+    int result = schedule_tasks(scheduling, taskset);
+    print_result(result, scheduling);
 
     free(taskset);
 
@@ -73,3 +75,4 @@ TaskSet* parse_arguments(int argc, char** argv, enum Scheduling* scheduling_p, e
     }
     return taskset;
 }
+

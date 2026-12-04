@@ -1,5 +1,6 @@
 #include "Schedulers.h"
 #include "Job.h"
+#include "utils.h"
 #include <stdio.h>
 
 Job *rate_monotonic(Job **jobs, int n_jobs, int *job_index) {
@@ -24,20 +25,21 @@ Job *deadline_monotonic(Job **jobs, int n_jobs) {
     return NULL;
 }
 
-Job *earliest_deadline_first(Job **jobs, int n_jobs) {
+Job *earliest_deadline_first(Job **jobs, int n_jobs, int *job_index) {
     int k = 0;
     while (jobs[k] == NULL && k < n_jobs) {
         k++;
     }
     Job *current_min = jobs[k];
+    int min_index = k;
     for (int i = k+1; i < n_jobs; i++) {
-        if (jobs[i] == NULL) {
-            continue;
-        }
+        if (jobs[i] == NULL) continue;
         if (jobs[i]->abs_deadline < current_min->abs_deadline) {
             current_min = jobs[i];
+            min_index = i;
         }
     }
+    *job_index = min_index;
     return current_min;
 }
 
@@ -97,6 +99,18 @@ int compute_D_max(TaskSet *taskset) {
     return current_max;
 }
 
+int compute_feas_as_con(TaskSet *taskset) {
+    int hyperperiod = compute_hyperperiod(taskset);
+    printf("Hyperperiod P = %d\n", hyperperiod);
+    int Omax = taskset->tasks[0]->offset;
+    for (int i = 1; i < taskset->n_tasks; i++) {
+        if (taskset->tasks[i]->offset > Omax) {
+            Omax = taskset->tasks[i]->offset;
+        }
+    }
+    return Omax + 2*hyperperiod;
+}
+
 int compute_t_max(TaskSet *taskset) {
     int taskset_type = determine_type_taskset(taskset);
     int feas_int = 0;
@@ -111,14 +125,16 @@ int compute_t_max(TaskSet *taskset) {
             feas_int = compute_lambda_n(taskset);
             break;
         case AS_CON:
-            // TODO
+            feas_int = compute_feas_as_con(taskset);
             break;
     }
     printf("Time of simulation : %d\n", feas_int);
     return feas_int;
 }
 
-void schedule_tasks(enum Scheduling sch, TaskSet *taskset) {
+
+
+int schedule_tasks(enum Scheduling sch, TaskSet *taskset) {
     int t_max = compute_t_max(taskset);
     int final_schedule[taskset->n_tasks];
     int n_jobs = 0;
@@ -132,8 +148,8 @@ void schedule_tasks(enum Scheduling sch, TaskSet *taskset) {
     for (int ts = 0; ts < t_max; ts++) {
         printf("\n*********** ITERATION : %d **************\n", ts);
         if(check_for_missed_jobs(current_jobs, n_jobs, ts)) {
-            printf("One job missed its deadline. Task set not schedulable.");
-            exit(0);
+            print_failure(sch);
+            return 4;
         }
         for (int task_idx = 0; task_idx < taskset->n_tasks; task_idx++) {
             Job *potential_job = release_job(taskset->tasks[task_idx], ts);
@@ -155,17 +171,15 @@ void schedule_tasks(enum Scheduling sch, TaskSet *taskset) {
         
         switch (sch) {
             case RM:
-                //printf("Rate Monotonic Scheduling\n");
                 executing_job = rate_monotonic(current_jobs, n_jobs, &exec_job_idx);
                 break;
             case DM:
-                //printf("Deadline Monotonic Scheduling\n");
                 executing_job = deadline_monotonic(current_jobs, n_jobs);
                 break;
             case EDF:
-                //printf("Earliest Deadline First Scheduling\n");
-                executing_job = earliest_deadline_first(current_jobs, n_jobs);
+                executing_job = earliest_deadline_first(current_jobs, n_jobs, &exec_job_idx);
                 break;
         }
     }
+    return 0;
 }
