@@ -4,14 +4,10 @@
 #include <stdio.h>
 
 Job *rate_monotonic(Job **jobs, int n_jobs, int *job_index) {
-    int k = 0;
-    while ((jobs[k] == NULL) && (k < n_jobs)) {
-        k++;
-    }
-    Job *current_min = jobs[k];
-    int min_index = k;
-    for (int i = k+1; i < n_jobs; i++) {
-        if (jobs[i] == NULL) continue;
+    if (n_jobs == 0) return NULL;
+    Job *current_min = jobs[0];
+    int min_index = 0;
+    for (int i = 1; i < n_jobs; i++) {
         if (jobs[i]->period < current_min->period) {
             current_min = jobs[i];
             min_index = i;
@@ -22,15 +18,11 @@ Job *rate_monotonic(Job **jobs, int n_jobs, int *job_index) {
 }
 
 Job *deadline_monotonic(Job **jobs, int n_jobs, int *job_index) {
-    int k = 0;
-    while ((jobs[k] == NULL) && (k < n_jobs)) {
-        k++;
-    }
-    Job *current_min = jobs[k];
+    if (n_jobs == 0) return NULL;
+    Job *current_min = jobs[0];
     int min_val = current_min->abs_deadline - current_min->release_time;
-    int min_index = k;
-    for (int i = k+1; i < n_jobs; i++) {
-        if (jobs[i] == NULL) continue;
+    int min_index = 0;
+    for (int i = 1; i < n_jobs; i++) {
         int rel_deadline = jobs[i]->abs_deadline - jobs[i]->release_time;
         if (rel_deadline < min_val) {
             current_min = jobs[i];
@@ -43,14 +35,10 @@ Job *deadline_monotonic(Job **jobs, int n_jobs, int *job_index) {
 }
 
 Job *earliest_deadline_first(Job **jobs, int n_jobs, int *job_index) {
-    int k = 0;
-    while (jobs[k] == NULL && k < n_jobs) {
-        k++;
-    }
-    Job *current_min = jobs[k];
-    int min_index = k;
-    for (int i = k+1; i < n_jobs; i++) {
-        if (jobs[i] == NULL) continue;
+    if (n_jobs == 0) return NULL;
+    Job *current_min = jobs[0];
+    int min_index = 0;
+    for (int i = 1; i < n_jobs; i++) {
         if (jobs[i]->abs_deadline < current_min->abs_deadline) {
             current_min = jobs[i];
             min_index = i;
