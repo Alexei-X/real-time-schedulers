@@ -1,7 +1,7 @@
 #ifndef UTILS_H
 #define UTILS_H
 
-#include "Schedulers.h"
+#include "../Schedulers/Schedulers.h"
 
 int euclid(int a, int b);
 int compute_hyperperiod(TaskSet *taskset);

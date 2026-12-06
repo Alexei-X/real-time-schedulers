@@ -1,7 +1,7 @@
 #ifndef TASK_H
 #define TASK_H
 
-#include "Job.h"
+#include "../Job/Job.h"
 
 #define MAX_TASKS 20
 

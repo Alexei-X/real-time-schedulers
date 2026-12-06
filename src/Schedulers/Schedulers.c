@@ -1,6 +1,5 @@
 #include "Schedulers.h"
-#include "Job.h"
-#include "utils.h"
+#include "../utils/utils.h"
 #include <stdio.h>
 
 Job *rate_monotonic(Job **jobs, int n_jobs, int *job_index) {
