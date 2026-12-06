@@ -127,3 +127,16 @@ int determine_type_taskset(TaskSet *taskset) {
         if (arbitrary) return SY_ARB;
     }
 }
+
+float task_utilization(Task *task) {
+    return (float) task->wcet / (float) task->period;
+}
+
+bool is_feasible(TaskSet *taskset) {
+    float U = 0.0;
+    for (int i = 0; i < taskset->n_tasks; i++) {
+        U += task_utilization(taskset->tasks[i]);
+    }
+    if (U > 1.0) return false;
+    return true;
+}
