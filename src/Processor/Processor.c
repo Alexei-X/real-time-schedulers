@@ -48,8 +48,8 @@ double processor_utilization(Processor *processor) {
     return total_util;
 }
 
-void assign_task(Processor *processor, Task *task) {
-    add_task(processor->taskset, task);
+bool assign_task(Processor *processor, Task *task) {
+    return add_task(processor->taskset, task);
 }
 
 void print_processor(Processor *processor) {

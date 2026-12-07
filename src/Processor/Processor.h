@@ -18,7 +18,7 @@ typedef struct MultiProcessorDS {
 Processor *create_processor_empty(int id);
 MultiProcessorDS *create_MPDS(int n_cpus, int heuristic, int sorting);
 double processor_utilization(Processor *processor);
-void assign_task(Processor *processor, Task *task);
+bool assign_task(Processor *processor, Task *task);
 
 void print_processor(Processor *processor);
 void print_system(MultiProcessorDS *system);
