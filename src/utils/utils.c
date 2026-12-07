@@ -1,5 +1,6 @@
 #include "utils.h"
 #include <stdio.h>
+#include <math.h>
 
 int euclid(int a, int b) {
     if (a == 0) return b;
@@ -14,6 +15,10 @@ int compute_hyperperiod(TaskSet *taskset) {
         P = (P*tasks[i]->period/euclid(P, tasks[i]->period));
     }
     return P;
+}
+
+bool double_equal(double a, double b) {
+    return fabs(a - b) < 1e-7;
 }
 
 void print_failure(enum Scheduling sch) {

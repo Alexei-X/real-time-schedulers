@@ -52,6 +52,23 @@ TaskSet *create_taskset(char *task_file) {
     return taskset;
 }
 
+TaskSet *init_empty_taskset() {
+    TaskSet *taskset = (TaskSet*) malloc(sizeof(TaskSet));
+    if (taskset == NULL) {
+        fprintf(stderr, "Error allocating memory for task set.");
+        exit(5);
+    }
+    taskset->n_tasks = 0;
+    taskset->tasks = (Task**) calloc(MAX_TASKS, sizeof(Task));
+    return taskset;
+}
+
+bool add_task(TaskSet *taskset, Task *task) {
+    if (taskset->n_tasks >= MAX_TASKS) return false;
+    taskset->tasks[taskset->n_tasks++] = task;
+    return true;
+}
+
 Task *create_task(int id, int offset, int wcet, int deadline, int period) {
     Task *task = (Task*) malloc(sizeof(Task));
     if (task == NULL) {
@@ -119,12 +136,12 @@ int determine_type_taskset(TaskSet *taskset) {
     }
 }
 
-float task_utilization(Task *task) {
-    return (float) task->wcet / (float) task->period;
+double task_utilization(Task *task) {
+    return (double) task->wcet / (double) task->period;
 }
 
 bool is_feasible(TaskSet *taskset) {
-    float U = 0.0;
+    double U = 0.0;
     for (int i = 0; i < taskset->n_tasks; i++) {
         U += task_utilization(taskset->tasks[i]);
     }

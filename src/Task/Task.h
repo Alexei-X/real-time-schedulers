@@ -28,10 +28,13 @@ enum TypeSet {
 };
 
 TaskSet *create_taskset(char *task_file);
+TaskSet *init_empty_taskset();
+bool add_task(TaskSet *taskset, Task *task);
 Task *create_task(int id, int offset, int wcet, int deadline, int period);
 Job *release_job(Task *task, int arrival_time);
+
 int determine_type_taskset(TaskSet *taskset);
-float task_utilization(Task *task);
+double task_utilization(Task *task);
 bool is_feasible(TaskSet *taskset);
 
 void print_task(Task *task);
