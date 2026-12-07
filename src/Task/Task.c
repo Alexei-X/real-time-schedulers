@@ -85,14 +85,6 @@ Job *release_job(Task *task, int arrival_time) {
     return NULL;
 }
 
-void print_task(Task *task) {
-    printf("Task n°%d\n", task->id);
-    printf("  Offset : %d | ", task->offset);
-    printf("  WCET : %d | ", task->wcet);
-    printf("  Deadline : %d | ", task->deadline);
-    printf("  Period : %d\n", task->period);
-}
-
 int determine_type_taskset(TaskSet *taskset) {
     int n = taskset->n_tasks;
     bool asynchronous = false;
@@ -138,4 +130,21 @@ bool is_feasible(TaskSet *taskset) {
     }
     if (U > 1.0) return false;
     return true;
+}
+
+void print_task(Task *task) {
+    printf("Task n°%d\n", task->id);
+    printf("  Offset : %d | ", task->offset);
+    printf("  WCET : %d | ", task->wcet);
+    printf("  Deadline : %d | ", task->deadline);
+    printf("  Period : %d\n", task->period);
+}
+
+void print_taskset(TaskSet *taskset) {
+    int typeset = determine_type_taskset(taskset);
+    printf("Type of taskset : %d\n", typeset);
+
+    for (int i = 0; i < taskset->n_tasks; i++) {
+        print_task(taskset->tasks[i]);
+    }
 }
