@@ -17,6 +17,9 @@ int main(int argc, char** argv) {
 
     MultiProcessorDS *system = create_MPDS(n_cores, heuristic, sorting);
 
+    partition(system, taskset);
+
+    print_system(system);
     //int result = schedule_tasks(scheduling, taskset);
     //print_result(result, scheduling);
 
