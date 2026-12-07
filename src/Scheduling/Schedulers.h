@@ -2,6 +2,7 @@
 #define SCHEDULERS_H
 
 #include "../Task/Task.h"
+#include "../Processor/Processor.h"
 #include <stdlib.h>
 #include <math.h>
 
@@ -33,5 +34,6 @@ int compute_lambda_n(TaskSet *taskset);
 int compute_feas_as_con(TaskSet *taskset);
 
 int schedule_tasks(enum Scheduling sch, TaskSet *taskset);
+int schedule_system(MultiProcessorDS *system, enum Scheduling sch);
 
 #endif // SCHEDULERS_H

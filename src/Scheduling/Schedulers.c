@@ -170,3 +170,14 @@ int schedule_tasks(enum Scheduling sch, TaskSet *taskset) {
     }
     return 0;
 }
+
+int schedule_system(MultiProcessorDS *system, enum Scheduling sch) {
+    int n_cpus = system->n_cpus;
+    Processor **processors = system->processors;
+    for (int i = 0; i < n_cpus; i++) {
+        printf("Scheduling processor n°%d\n", processors[i]->id);
+        int res = schedule_tasks(sch, processors[i]->taskset);
+        if (res != 0) return res;
+    }
+    return 0;
+}
