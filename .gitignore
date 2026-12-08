@@ -58,3 +58,9 @@ todo.md
 DoxyFile
 build/*
 test-results/results.csv
+report/*.tex
+report/*.aux
+report/*_latexmk
+report/*fls
+report/*.log
+report/*.gz
