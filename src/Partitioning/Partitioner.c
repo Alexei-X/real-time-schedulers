@@ -58,7 +58,7 @@ bool best_fit(MultiProcessorDS *system, TaskSet *taskset) {
                 max_load_cpu = processors[cpu_i];
             }
         }
-        if (processor_utilization(max_load_cpu) + task_utilization(task) <= 1.0) {
+        if (processor_utilization(max_load_cpu) + task_utilization(tasks[task_i]) <= 1.0) {
             printf("Assigned task %d to processor %d\n", tasks[task_i]->id, max_load_cpu->id);
             assign_task(max_load_cpu, tasks[task_i]);
             n_tasks--;
@@ -81,9 +81,9 @@ bool worst_fit(MultiProcessorDS *system, TaskSet *taskset) {
                 min_index = cpu_i;
             }
         }
-        if(processor_utilization(min_load_cpu) + task_utilization(task) <= 1.0) {
+        if(processor_utilization(min_load_cpu) + task_utilization(tasks[task_i]) <= 1.0) {
             printf("Assigned task %d to processor %d\n", tasks[task_i]->id, min_load_cpu->id);
-            assign_task(min_load_cpu, tasks[task_i])
+            assign_task(min_load_cpu, tasks[task_i]);
             n_tasks--;
         } else break;
     }
