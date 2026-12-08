@@ -57,3 +57,4 @@ dkms.conf
 todo.md
 DoxyFile
 build/*
+test-results/results.csv

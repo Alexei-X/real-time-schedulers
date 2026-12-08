@@ -49,6 +49,8 @@ for task_file in "${task_files[@]}"; do
                         echo "Scheduler=$scheduler cores=$cores heuristic=$heuristic sorting=$sorting" >&2
                         echo "Details: $log_file" >&2
                         exit "$exit_code"
+                    else
+                        rm -f "$log_file"
                     fi
                 done
             done
