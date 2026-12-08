@@ -31,6 +31,13 @@ typedef struct MultiProcessorDS {
 Processor *create_processor_empty(int id);
 
 /**
+ * @brief Frees a processor.
+ * 
+ * @param processor A pointer to the processor.
+ */
+void free_processor(Processor *processor);
+
+/**
  * @brief Creates a new system of multiple processors.
  *
  * @param n_cpus    The total number of processors.
@@ -40,6 +47,13 @@ Processor *create_processor_empty(int id);
  * @return A pointer to the created system.
  */
 MultiProcessorDS *create_MPDS(int n_cpus, int heuristic, int sorting);
+
+/**
+ * @brief Frees a system of multiple processors.
+ *
+ * @param system A pointer to the system.
+ */
+void free_mpds(MultiProcessorDS *system);
 
 /**
  * @brief Computes the utilization of a processor.

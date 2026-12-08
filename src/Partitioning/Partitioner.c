@@ -43,7 +43,7 @@ bool first_fit(MultiProcessorDS *system, TaskSet *taskset) {
             }
         }
     }
-    return !(n_tasks%2);
+    return n_tasks == 0;
 }
 
 bool best_fit(MultiProcessorDS *system, TaskSet *taskset) {
@@ -62,7 +62,7 @@ bool best_fit(MultiProcessorDS *system, TaskSet *taskset) {
         assign_task(max_load_cpu, tasks[task_i]);
         n_tasks--;
     }
-    return !(n_tasks%2);
+    return n_tasks == 0;
 }
 
 bool worst_fit(MultiProcessorDS *system, TaskSet *taskset) {
@@ -86,7 +86,7 @@ bool worst_fit(MultiProcessorDS *system, TaskSet *taskset) {
         printf("Assigned task %d to processor %d\n", tasks[task_i]->id, min_load_cpu->id);
         n_tasks--;
     }
-    return !(n_tasks%2);
+    return n_tasks == 0;
 }
 
 bool next_fit(MultiProcessorDS *system, TaskSet *taskset) {

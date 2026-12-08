@@ -36,6 +36,20 @@ typedef struct TaskSet {
 TaskSet *create_taskset(char *task_file);
 
 /**
+ * @brief Frees a task.
+ *
+ * @param task A pointer to the task.
+ */
+void free_task(Task *task);
+
+/**
+ * @brief Frees a taskset.
+ *
+ * @param taskset A pointer to the taskset.
+ */
+void free_taskset(TaskSet *taskset);
+
+/**
  * @brief Initialize an empty taskset.
  *
  * @return A pointer to an empty taskset.
@@ -64,6 +78,8 @@ bool add_task(TaskSet *taskset, Task *task);
  * @return A pointer to the create task.
  */
 Task *create_task(int id, int offset, int wcet, int deadline, int period);
+
+
 
 /**
  * @brief Release a job of a task if it's the time.

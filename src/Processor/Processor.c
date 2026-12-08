@@ -15,6 +15,18 @@ Processor *create_processor_empty(int id) {
     return new_processor;
 }
 
+static void free_processor_taskset(TaskSet *taskset) {
+    if (!taskset) return;
+    free(taskset->tasks);
+    free(taskset);
+}
+
+void free_processor(Processor *processor) {
+    if (!processor) return;
+    free_processor_taskset(processor->taskset);
+    free(processor);
+}
+
 MultiProcessorDS *create_MPDS(int n_cpus, int heuristic, int sorting) {
     MultiProcessorDS *system = (MultiProcessorDS*) malloc(sizeof(MultiProcessorDS));
     if (system == NULL) {
@@ -24,7 +36,7 @@ MultiProcessorDS *create_MPDS(int n_cpus, int heuristic, int sorting) {
     system->n_cpus = n_cpus;
     system->heuristic = heuristic;
     system->sorting = sorting;
-    system->processors = (Processor**) calloc(n_cpus, sizeof(Processor));
+    system->processors = (Processor**) calloc(n_cpus, sizeof(*system->processors));
     if (system->processors == NULL) {
         fprintf(stderr, "Error allocating memory for processors when creating MultiProcessorDS");
         exit(5);
@@ -34,6 +46,14 @@ MultiProcessorDS *create_MPDS(int n_cpus, int heuristic, int sorting) {
         system->processors[i] = processor;
     }
     return system;
+}
+
+void free_mpds(MultiProcessorDS *system) {
+    if (!system) return;
+    for (int i = 0; i < system->n_cpus; i++)
+        free_processor(system->processors[i]);
+    free(system->processors);
+    free(system);
 }
 
 double processor_utilization(Processor *processor) {

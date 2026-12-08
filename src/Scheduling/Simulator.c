@@ -31,6 +31,7 @@ int check_schedulability_and_support(TaskSet *taskset, int sch) {
 }
 
 int schedule_tasks(int sch, TaskSet *taskset) {
+    if (taskset->n_tasks == 0) return 0;
     int check = check_schedulability_and_support(taskset, sch);
     if (check == 0) {
         printf("Necessary and Sufficient condition met. System is schedulable.\n");
@@ -57,7 +58,12 @@ int schedule_tasks(int sch, TaskSet *taskset) {
     }
     for (int ts = 0; ts < t_max; ts++) {
         //printf("\n*********** ITERATION : %d **************\n", ts);
-        if(check_for_missed_jobs(current_jobs, n_jobs, ts)) return 4;
+        if(check_for_missed_jobs(current_jobs, n_jobs, ts)) {
+            for (int i = 0; i < n_jobs; i++) free(current_jobs[i]);
+            free(current_jobs);
+            free(task_priority);
+            return 4;
+        }
         for (int task_idx = 0; task_idx < taskset->n_tasks; task_idx++) {
             Job *potential_job = release_job(taskset->tasks[task_idx], ts);
             if (potential_job != NULL) {
@@ -88,6 +94,9 @@ int schedule_tasks(int sch, TaskSet *taskset) {
             }
         }
     }
+    for (int i = 0; i < n_jobs; i++) free(current_jobs[i]);
+    free(current_jobs);
+    free(task_priority);
     return 0;
 }
 

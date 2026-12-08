@@ -15,7 +15,7 @@ TaskSet *create_taskset(char *task_file) {
         exit(5);
     }
     taskset->n_tasks = 0;
-    taskset->tasks = (Task**) calloc(MAX_TASKS, sizeof(Task));
+    taskset->tasks = (Task**) calloc(MAX_TASKS, sizeof(*taskset->tasks));
     char line[100];
     int id = 0;
     while (fgets(line, sizeof(line), tf)) {
@@ -59,7 +59,7 @@ TaskSet *init_empty_taskset() {
         exit(5);
     }
     taskset->n_tasks = 0;
-    taskset->tasks = (Task**) calloc(MAX_TASKS, sizeof(Task));
+    taskset->tasks = (Task**) calloc(MAX_TASKS, sizeof(*taskset->tasks));
     return taskset;
 }
 
@@ -82,6 +82,18 @@ Task *create_task(int id, int offset, int wcet, int deadline, int period) {
     task->period = period;
 
     return task;
+}
+
+void free_task(Task *task) {
+    free(task);
+}
+
+void free_taskset(TaskSet *taskset) {
+    if (!taskset) return;
+    for (int i = 0; i < taskset->n_tasks; i++)
+        free_task(taskset->tasks[i]);
+    free(taskset->tasks);
+    free(taskset);
 }
 
 Job *release_job(Task *task, int arrival_time) {

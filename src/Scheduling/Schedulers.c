@@ -210,11 +210,11 @@ int compute_t_max(TaskSet *taskset, int *priority, int sch) {
 int check_response_times(TaskSet *taskset) {
     int n_tasks = taskset->n_tasks;
     Task **tasks = taskset->tasks;
-    int w = 0;
     for (int i = 0; i < n_tasks; i++) {
-        w = tasks[i]->wcet;
+        int w = 0;
         while (true) {
             int prev_w = w;
+            w = tasks[i]->wcet;
             for (int j = 0; j < i; j++) {
                 float ratio = (float) prev_w / (float) tasks[j]->period;
                 w += ceil(ratio)*tasks[j]->wcet;

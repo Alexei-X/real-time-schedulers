@@ -7,7 +7,7 @@
 TaskSet* parse_arguments(int argc, char** argv, int* scheduling_p, int* heuristic_p, int* sorting_p, int* n_cores_p);
 
 int main(int argc, char** argv) {
-    int scheduling;
+    int scheduling = RM;
     int heuristic = FF;
     int sorting = DU;
     int n_cores = 1;
@@ -18,8 +18,8 @@ int main(int argc, char** argv) {
     MultiProcessorDS *system = create_MPDS(n_cores, heuristic, sorting);
 
     if (!partition(system, taskset)) {
-        free(taskset);
-        free(system);
+        free_taskset(taskset);
+        free_mpds(system);
         return 1;
     }
 
@@ -27,8 +27,8 @@ int main(int argc, char** argv) {
 
     int val = schedule_system(system, scheduling);
 
-    free(taskset);
-    free(system);
+    free_taskset(taskset);
+    free_mpds(system);
 
     return val;
 }
