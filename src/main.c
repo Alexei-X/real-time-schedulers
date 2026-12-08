@@ -1,15 +1,15 @@
 #include "Partitioning/Partitioner.h"
-#include "Scheduling/Schedulers.h"
+#include "Scheduling/Simulator.h"
 #include "utils/utils.h"
 #include <stdio.h>
 #include <string.h>
 
-TaskSet* parse_arguments(int argc, char** argv, enum Scheduling* scheduling_p, enum Heuristic* heuristic_p, enum Sorting* sorting_p, int* n_cores_p);
+TaskSet* parse_arguments(int argc, char** argv, int* scheduling_p, int* heuristic_p, int* sorting_p, int* n_cores_p);
 
 int main(int argc, char** argv) {
-    enum Scheduling scheduling;
-    enum Heuristic heuristic = FF;
-    enum Sorting sorting = DU;
+    int scheduling;
+    int heuristic = FF;
+    int sorting = DU;
     int n_cores = 1;
     
     TaskSet* taskset = parse_arguments(argc, argv, &scheduling, &heuristic, &sorting, &n_cores);
@@ -33,7 +33,7 @@ int main(int argc, char** argv) {
     return val;
 }
 
-TaskSet* parse_arguments(int argc, char** argv, enum Scheduling* scheduling_p, enum Heuristic* heuristic_p, enum Sorting* sorting_p, int* n_cores_p) {
+TaskSet* parse_arguments(int argc, char** argv, int* scheduling_p, int* heuristic_p, int* sorting_p, int* n_cores_p) {
     if (argc < 4) {
             printf("Usage : project <task_file> -a edf|rm|dm [-m <#cores>] [-h ff|bf|nf|wf] [-s du|iu]\n");
             exit(1);

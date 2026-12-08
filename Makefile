@@ -34,3 +34,7 @@ clean:
 .PHONY: run
 run:
 	./$(BIN_DIR)/$(TARGET)
+
+.PHONY: docs
+docs:
+	doxygen Doxyfile

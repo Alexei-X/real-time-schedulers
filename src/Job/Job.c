@@ -35,6 +35,7 @@ void print_current_jobs(Job **jobs, int n_jobs, int time) {
 void delete_and_shift(Job **jobs, int job_to_del, int n_jobs) {
     Job *job_to_free = jobs[job_to_del];
     free(job_to_free);
+    // Left-shift surviving pointers and clear the trailing slot.
     jobs[job_to_del] = NULL;
     for (int i = job_to_del+1; i < n_jobs; i++) {
         jobs[i-1] = jobs[i];

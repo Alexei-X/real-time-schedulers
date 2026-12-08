@@ -21,7 +21,13 @@ bool double_equal(double a, double b) {
     return fabs(a - b) < 1e-7;
 }
 
-void print_failure(enum Scheduling sch) {
+int diff_plus(int a, int b) {
+    int diff = a - b;
+    if (diff < 0) return 0;
+    return diff;
+}
+
+void print_failure(int sch) {
     printf("Task set not schedulable ");
     switch (sch) {
         case RM:
@@ -36,7 +42,7 @@ void print_failure(enum Scheduling sch) {
     }
 }
 
-void print_success(enum Scheduling sch) {
+void print_success(int sch) {
     printf("TaskSet is schedulable ");
     switch (sch) {
         case RM:
@@ -50,7 +56,7 @@ void print_success(enum Scheduling sch) {
             break;
     }
 }
-void print_result(int result, enum Scheduling sch) {
+void print_result(int result, int sch) {
     if (result == 0) {
         print_success(sch);
     } else if (result == 3 || result == 4) {
