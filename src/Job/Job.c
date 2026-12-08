@@ -12,6 +12,7 @@ bool schedule(Job *job, int time) {
 
 void print_job(Job *job) {
     printf("Job : \n");
+    printf("Associated task : %d | ", job->task_id);
     printf(" duration : %d | ", job->duration);
     printf(" release time : %d | ", job->release_time);
     printf(" absolute deadline : %d | ", job->abs_deadline);

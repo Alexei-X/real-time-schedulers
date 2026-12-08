@@ -6,6 +6,7 @@
 #include <math.h>
 
 typedef struct Job {
+    int task_id;
     int release_time;
     int abs_deadline;
     int duration;

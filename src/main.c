@@ -17,16 +17,20 @@ int main(int argc, char** argv) {
 
     MultiProcessorDS *system = create_MPDS(n_cores, heuristic, sorting);
 
-    partition(system, taskset);
+    if (!partition(system, taskset)) {
+        free(taskset);
+        free(system);
+        return 1;
+    }
 
     print_system(system);
 
-    schedule_system(system, scheduling);
+    int val = schedule_system(system, scheduling);
 
     free(taskset);
     free(system);
 
-    return 0;
+    return val;
 }
 
 TaskSet* parse_arguments(int argc, char** argv, enum Scheduling* scheduling_p, enum Heuristic* heuristic_p, enum Sorting* sorting_p, int* n_cores_p) {

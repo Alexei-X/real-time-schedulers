@@ -11,6 +11,6 @@ bool first_fit(MultiProcessorDS *system, TaskSet* total_taskset);
 bool best_fit(MultiProcessorDS *system, TaskSet* total_taskset);
 bool worst_fit(MultiProcessorDS *system, TaskSet* total_taskset);
 bool next_fit(MultiProcessorDS *system, TaskSet* total_taskset);
-void partition(MultiProcessorDS *system, TaskSet* total_taskset);
+bool partition(MultiProcessorDS *system, TaskSet* total_taskset);
 
 #endif // PARITIONER_H

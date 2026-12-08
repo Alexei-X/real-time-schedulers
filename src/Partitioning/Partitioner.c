@@ -105,29 +105,26 @@ bool next_fit(MultiProcessorDS *system, TaskSet *taskset) {
         assign_task(processors[current_cpu], tasks[task_i]);
         n_tasks--;
     }
-    return !(n_tasks%2);
+    printf("n_tasks : %d\n", n_tasks);
+    return n_tasks==0;
 }
 
-void partition(MultiProcessorDS *system, TaskSet *taskset) {
+bool partition(MultiProcessorDS *system, TaskSet *taskset) {
     if (system->sorting == DU) sort_tasks_du(taskset);
     else sort_tasks_iu(taskset);
 
     switch (system->heuristic) {
         case FF:
             // First-Fit
-            first_fit(system, taskset);
-            break;
+            return first_fit(system, taskset);
         case BF:
             // Best-Fit
-            best_fit(system, taskset);
-            break;
+            return best_fit(system, taskset);
         case WF:
             // Worst-Fit
-            worst_fit(system, taskset);
-            break;
+            return worst_fit(system, taskset);
         case NF:
             // Next-Fit
-            next_fit(system, taskset);
-            break;
+            return next_fit(system, taskset);
     }
 }

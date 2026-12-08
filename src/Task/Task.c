@@ -85,12 +85,14 @@ Task *create_task(int id, int offset, int wcet, int deadline, int period) {
 }
 
 Job *release_job(Task *task, int arrival_time) {
-    if (arrival_time % task->period == 0) {
+    int val = arrival_time - task->offset;
+    if (val >= 0 && val % task->period == 0) {
         Job *new_job_p = malloc(sizeof(Job));
         if (new_job_p == NULL) {
             fprintf(stderr, "Error allocating memory for new job");
             exit(5);
         }
+        new_job_p->task_id = task->id;
         new_job_p->duration = task->wcet;
         new_job_p->release_time = arrival_time;
         new_job_p->abs_deadline = arrival_time + task->deadline;
@@ -126,13 +128,13 @@ int determine_type_taskset(TaskSet *taskset) {
         }
     }
     if (asynchronous) {
-        if (implicit) return AS_IMP;
-        if (constrained) return AS_CON;
         if (arbitrary) return AS_ARB;
+        if (constrained) return AS_CON;
+        if (implicit) return AS_IMP;
     } else if (synchronous) {
-        if (implicit) return SY_IMP;
-        if (constrained) return SY_CON;
         if (arbitrary) return SY_ARB;
+        if (constrained) return SY_CON;
+        if (implicit) return SY_IMP;
     }
 }
 
@@ -140,13 +142,12 @@ double task_utilization(Task *task) {
     return (double) task->wcet / (double) task->period;
 }
 
-bool is_feasible(TaskSet *taskset) {
+double total_util(TaskSet *taskset) {
     double U = 0.0;
     for (int i = 0; i < taskset->n_tasks; i++) {
         U += task_utilization(taskset->tasks[i]);
     }
-    if (U > 1.0) return false;
-    return true;
+    return U;
 }
 
 void print_task(Task *task) {

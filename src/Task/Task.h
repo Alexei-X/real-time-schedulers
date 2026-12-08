@@ -35,7 +35,7 @@ Job *release_job(Task *task, int arrival_time);
 
 int determine_type_taskset(TaskSet *taskset);
 double task_utilization(Task *task);
-bool is_feasible(TaskSet *taskset);
+double total_util(TaskSet *taskset);
 
 void print_task(Task *task);
 void print_taskset(TaskSet *taskset);
